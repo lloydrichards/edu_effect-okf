@@ -13,7 +13,7 @@
     "explore:pdf": "bun run src/pdf/explorePdfFeatures.ts",
     "type-check": "tsc --noEmit",
     "test": "vitest run --project unit",
-    "test:e2e": "node ./node_modules/vitest/vitest.mjs run --project e2e",
+    "test:e2e": "vitest run --project e2e",
     "clean": "git clean -xdf .cache .turbo dist node_modules tsconfig.tsbuildinfo"
   },
   "dependencies": {
