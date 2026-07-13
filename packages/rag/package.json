@@ -12,7 +12,8 @@
     "scratch": "bun run scratchpad.ts",
     "explore:pdf": "bun run src/pdf/explorePdfFeatures.ts",
     "type-check": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run --project unit",
+    "test:e2e": "node ./node_modules/vitest/vitest.mjs run --project e2e",
     "clean": "git clean -xdf .cache .turbo dist node_modules tsconfig.tsbuildinfo"
   },
   "dependencies": {
@@ -26,6 +27,8 @@
   "devDependencies": {
     "@effect/vitest": "4.0.0-beta.84",
     "@repo/config-typescript": "workspace:*",
-    "@types/node": "^26.0.1"
+    "@types/node": "^26.0.1",
+    "testcontainers": "^12.0.4",
+    "vitest": "^4.1.4"
   }
 }
