@@ -32,7 +32,7 @@ edu_effect-okf/
 
 | Workspace         | Purpose                                                      |
 | ----------------- | ------------------------------------------------------------ |
-| `apps/cli`        | CLI for OKF operations (skeleton -- commands TBD)            |
+| `apps/cli`        | Experimental CLI for validation, graph exploration, embedding, and query |
 | `apps/server`     | Example AI chat server over RPC (experimental)               |
 | `packages/ai`     | Anthropic LLM, toolkits (think, datetime, rag), agentic loop |
 | `packages/rag`    | Chunking (byte/token), ChromaDB client, ingest/retrieve      |
@@ -40,32 +40,15 @@ edu_effect-okf/
 
 ## Getting Started
 
-### Use the CLI Without Cloning This Repo
+### Use the CLI Locally
 
-The CLI is published to GitHub Packages as
-`@lloydrichards/edu_effect-okf`. You can install and use it from any directory
-that contains an OKF bundle.
-
-First, configure the GitHub Packages npm registry for the `@lloydrichards`
-scope:
+The CLI is experimental and is run from this repository:
 
 ```bash
-npm config set @lloydrichards:registry https://npm.pkg.github.com
-```
-
-Then install the CLI globally with Bun:
-
-```bash
-bun add -g @lloydrichards/edu_effect-okf
-```
-
-Run the CLI:
-
-```bash
-okf --help
-okf validate ./path/to/okf-bundle
-okf graph ./path/to/okf-bundle
-okf concept ./path/to/okf-bundle concept-id
+bun run --cwd apps/cli dev --help
+bun run --cwd apps/cli dev validate ./path/to/okf-bundle
+bun run --cwd apps/cli dev graph ./path/to/okf-bundle --json
+bun run --cwd apps/cli dev concept ./path/to/okf-bundle concept-id
 ```
 
 The validation, graph, bundle, and concept commands work without API keys. The
@@ -80,8 +63,6 @@ The validation, graph, bundle, and concept commands work without API keys. The
 
 ### Install
 
-Clone the repo only if you want to work on the implementation:
-
 ```bash
 bun install
 ```
@@ -95,7 +76,13 @@ bun run build        # Build all
 bun lint             # Lint with Biome
 bun format           # Format with Biome
 bun test             # Run all tests (Vitest)
+bun run test:e2e     # Run the local ChromaDB Testcontainers E2E test
 ```
+
+The fast checks run for pull requests. The ChromaDB E2E test runs on `main` and
+can also be run locally when Docker is available. The project targets Bun
+1.2.21; the Testcontainers E2E task uses Node 22 because Testcontainers is a
+Node runtime library.
 
 ## Infrastructure
 

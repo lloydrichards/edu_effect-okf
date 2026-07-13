@@ -4,8 +4,8 @@ Main CLI tool for interacting with OKF bundles.
 
 ## Current State
 
-Skeleton app with a single `hello` subcommand. OKF-specific commands are TBD
-and will be developed as the project evolves.
+Experimental CLI for validating and exploring OKF bundles. It currently offers
+`validate`, `bundle`, `concept`, `graph`, `embed`, and `query` commands.
 
 ## Stack
 
@@ -26,3 +26,6 @@ and will be developed as the project evolves.
 ```bash
 bun dev --filter=cli
 ```
+
+Use `bun run build --filter=@lloydrichards/edu_effect-okf` to build the
+distributable CLI. Commands that support `--json` are intended for automation.

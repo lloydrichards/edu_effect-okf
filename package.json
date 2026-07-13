@@ -12,9 +12,7 @@
     "type-check": "turbo run type-check",
     "clean": "turbo run clean && git clean -xdf node_modules .cache .turbo dist tsconfig.tsbuildinfo",
     "test": "turbo run test",
-    "changeset": "changeset",
-    "version-packages": "changeset version",
-    "release": "changeset publish"
+    "test:e2e": "turbo run test:e2e --filter=@repo/rag"
   },
   "devDependencies": {
     "@changesets/cli": "^2.29.7",
