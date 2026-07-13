@@ -17,3 +17,5 @@ Plant difficulty describes how much precision a plant requires in light, water, 
 * Advanced plants punish inconsistent humidity, minerals, or watering.
 
 Difficulty often rises when a plant requires high [relative humidity](/care/relative-humidity.md), specialized [growing medium](/care/growing-medium.md), strong [light intensity](/care/light-intensity.md), or careful [watering](/care/watering.md).
+
+For comparison, [Pothos](/plants/pothos.md "example of") and [Aloe Vera](/plants/aloe-vera.md "example of") are beginner profiles, while [Orchid](/plants/orchid.md "example of") illustrates a more specialist care profile.
