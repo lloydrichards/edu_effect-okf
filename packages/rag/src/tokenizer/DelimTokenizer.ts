@@ -26,7 +26,7 @@ const getJoinDelimiter = (delimiter: Delimiter, joiner?: string): string => {
   return delimiter[0] ?? "";
 };
 
-export class DelimTokenizer extends Context.Service<Tokenizer>()(
+export class DelimTokenizer extends Context.Service<DelimTokenizer>()(
   "DelimTokenizer",
   {
     make: Effect.fn(function* (delimiter: Delimiter, joiner?: string) {
@@ -79,11 +79,9 @@ export class DelimTokenizer extends Context.Service<Tokenizer>()(
           for (const id of tokens) {
             const token = reverse.get(id);
             if (token === undefined) {
-              return yield* Effect.fail(
-                new TokenizerError({
-                  message: `Unknown token id: ${id}`,
-                }),
-              );
+              return yield* new TokenizerError({
+                message: `Unknown token id: ${id}`,
+              });
             }
             tokensArray.push(token);
           }

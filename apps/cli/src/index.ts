@@ -39,11 +39,11 @@ const MainLayer = Layer.mergeAll(
 
 const restoreTerminal = Box.renderPretty(
   Box.combineAll([Cmd.cursorShow, Cmd.altScreenLeave]),
-).pipe(Effect.catch(() => Effect.void));
+);
 
 root.pipe(
   AllCommands,
-  Command.run({ version: "0.0.0" }),
+  Command.run({ version: "0.1.0" }),
   Effect.provide(MainLayer),
   Effect.catchCause((cause) =>
     Effect.gen(function* () {

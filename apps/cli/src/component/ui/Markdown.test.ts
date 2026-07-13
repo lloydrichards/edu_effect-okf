@@ -1,4 +1,4 @@
-import type { MarkdownDocument } from "@repo/okf";
+import type { MarkdownDocument } from "@repo/domain/Markdown";
 import { Box } from "effect-boxes";
 import { describe, expect, it } from "vitest";
 import { MarkdownBox, MarkdownPanel } from "./Markdown";

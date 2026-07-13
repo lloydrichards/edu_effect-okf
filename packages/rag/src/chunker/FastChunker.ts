@@ -27,7 +27,7 @@ const isDelimiter = (
   delimiters: ReadonlyArray<string>,
 ): boolean => delimiters.includes(String.fromCharCode(byte));
 
-export class FastChunker extends Context.Service<Chunker>()("FastChunker", {
+export class FastChunker extends Context.Service<FastChunker>()("FastChunker", {
   make: Effect.gen(function* () {
     const config = yield* FastChunkerConfig;
     const { chunkSize, delimiters } = yield* Schema.decodeEffect(
