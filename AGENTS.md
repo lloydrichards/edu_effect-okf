@@ -18,8 +18,11 @@ parse, validate, ingest, and query OKF bundles with RAG (ChromaDB + retrieval).
 | `bun run build`                             | Build all apps       |
 | `bun lint`                                  | Lint with Biome      |
 | `bun format`                                | Format with Biome    |
-| `bun test`                                  | Run all tests        |
-| `bun test --filter=rag -- src/file.test.ts` | Run single test file |
+| `bun run test`                                  | Run all tests        |
+| `bun run test --filter=rag -- src/file.test.ts` | Run single test file |
+
+Always use `bun run test` so tests execute through each workspace's configured
+Vitest script. Do not use `bun test`, which invokes Bun's built-in test runner.
 
 ## Tech Stack
 
