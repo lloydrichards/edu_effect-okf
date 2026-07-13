@@ -270,13 +270,14 @@ export class OkfService extends Context.Service<OkfService>()(
         const [indexIssues, indexFiles] = Arr.partition(indexResults, (r) => r);
         const [logIssues, logFiles] = Arr.partition(logResults, (r) => r);
 
-        // 5. Parse each concept file -- single parse gets frontmatter, body, AND links
+        // 5. Parse each concept file once. Retain the document structure in the
+        // bundle so EvaluationService does not need to reparse Markdown bodies.
         const parseResults = yield* Effect.forEach(conceptFiles, (rel) =>
           Effect.gen(function* () {
             const raw = yield* fs.readFileString(`${pathNorm}/${rel}`, "utf-8");
 
             return yield* Effect.gen(function* () {
-              const parsed = yield* md.parse(raw);
+              const parsed = yield* md.parseDocument(raw);
               if (Option.isNone(parsed.frontmatter)) {
                 return yield* new MarkdownParseError({
                   reason: "No frontmatter found",
@@ -298,6 +299,7 @@ export class OkfService extends Context.Service<OkfService>()(
                 path: rel,
                 frontmatter,
                 body: parsed.body,
+                document: parsed.document,
                 links: parsed.links,
               });
             }).pipe(

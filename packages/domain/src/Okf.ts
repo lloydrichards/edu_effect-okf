@@ -1,5 +1,6 @@
 import type { Graph } from "effect";
 import { Schema, SchemaGetter } from "effect";
+import { MarkdownDocument } from "./Markdown";
 
 export const ConceptLink = Schema.TaggedUnion({
   internal: {
@@ -70,6 +71,7 @@ export const Concept = Schema.Struct({
   path: Schema.String,
   frontmatter: ConceptFrontmatter,
   body: Schema.String,
+  document: MarkdownDocument,
   links: Schema.Array(ConceptLink),
 });
 
