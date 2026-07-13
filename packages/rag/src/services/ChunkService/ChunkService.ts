@@ -1,4 +1,8 @@
-import type { Chunk, TokenizerError } from "@repo/domain/Chunk";
+import {
+  type Chunk,
+  ChunkError,
+  type TokenizerError,
+} from "@repo/domain/Chunk";
 import {
   Array,
   Context,
@@ -238,7 +242,9 @@ export class ChunkService extends Context.Service<ChunkService>()(
           case ".csv":
             return Effect.succeed(decoder.decode(buffer));
           default:
-            return Effect.fail(new Error(`Unsupported file type: ${fileName}`));
+            return Effect.fail(
+              new ChunkError({ message: `Unsupported file type: ${fileName}` }),
+            );
         }
       };
 
