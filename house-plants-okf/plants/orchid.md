@@ -12,8 +12,8 @@ Many houseplant orchids, especially *Phalaenopsis*, are epiphytes adapted to air
 
 ## Care Graph
 
-* Light: bright indirect light, sometimes improved with supplemental lighting.
-* Medium: airy bark-based medium.
-* Water: soak and drain thoroughly; avoid standing water and root rot.
-* Temperature: comfortable indoor temperatures, with species-specific needs.
-* Safety: many common orchids are pet-safer, but verify the species.
+* Light: [bright indirect light](/care/bright-indirect-light.md "requires"), sometimes improved with [artificial lighting](/care/artificial-lighting.md "uses").
+* Medium: airy bark-based [growing medium](/care/growing-medium.md "requires").
+* Water: soak and drain thoroughly through a working [drainage hole](/care/drainage-hole.md "requires"); avoid standing water and [root rot](/problems/root-rot.md "at risk of").
+* Temperature: comfortable indoor [temperature range](/care/temperature-range.md "requires"), with species-specific needs.
+* Safety: [pet toxicity](/safety/pet-toxicity.md "has safety consideration") may be lower for common orchids, but verify the species.
