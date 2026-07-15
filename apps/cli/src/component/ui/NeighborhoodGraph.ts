@@ -267,7 +267,13 @@ export const NeighborhoodGraph = <N, E>(
           seen: new Set<Graph.NodeIndex>([options.nodeIndex]),
         });
 
-  const normIncoming = walkBranches(incoming);
+  const normIncoming = walkBranches(
+    incoming,
+    new Set(),
+    options.highlightedDirection === "incoming"
+      ? options.highlightedPath
+      : undefined,
+  );
 
   const outgoing =
     options.direction === "incoming"
