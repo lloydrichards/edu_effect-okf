@@ -400,4 +400,31 @@ describe("NeighborhoodGraph", () => {
       ),
     );
   });
+
+  it("keeps a highlighted incoming path visible when its first node was already rendered", () => {
+    const { graph, nodeIndex } = makeGraph(
+      [node("select"), node("firstRoot"), node("shared"), node("target")],
+      [
+        ["firstRoot", "select"],
+        ["shared", "select"],
+        ["shared", "firstRoot"],
+        ["target", "shared"],
+      ],
+    );
+
+    expect(
+      render({
+        graph,
+        nodeIndex: getIndex(nodeIndex, "select"),
+        highlightedNodeIndex: getIndex(nodeIndex, "target"),
+        highlightedPath: [
+          getIndex(nodeIndex, "shared"),
+          getIndex(nodeIndex, "target"),
+        ],
+        highlightedDirection: "incoming",
+        radius: 2,
+        direction: "both",
+      }),
+    ).toContain("target");
+  });
 });

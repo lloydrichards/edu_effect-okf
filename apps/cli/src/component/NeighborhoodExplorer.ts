@@ -240,7 +240,10 @@ const clampCursor = <N, E>(
 const stripAnsi = (text: string): string =>
   text.replace(new RegExp(`${String.fromCharCode(27)}\\[[0-9;]*m`, "gu"), "");
 
-const yellowAnsi = new RegExp(`${String.fromCharCode(27)}\\[[0-9;]*33m`, "u");
+const yellowAnsi = new RegExp(
+  `${String.fromCharCode(27)}\\[(?:[0-9]+;)*33(?:;[0-9]+)*m`,
+  "u",
+);
 
 const clamp = (value: number, min: number, max: number): number =>
   Math.max(min, Math.min(max, value));
