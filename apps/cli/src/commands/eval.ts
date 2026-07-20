@@ -1,17 +1,28 @@
 import { EvaluationReport } from "@repo/domain/Evaluation";
 import { EvaluationService } from "@repo/okf";
-import { Console, Effect, FileSystem, Option, Path, Schema } from "effect";
+import {
+  Console,
+  Effect,
+  FileSystem,
+  Option,
+  Path,
+  Schema,
+  Terminal,
+} from "effect";
 import { Command } from "effect/unstable/cli";
+import { Box } from "effect-boxes";
 import { bundlePath } from "../args";
-import { output, schema } from "../flags";
+import { EvaluationReportBox } from "../component/ui/EvaluationReport";
+import { json, output, schema } from "../flags";
 
 export const evaluate = Command.make(
   "eval",
-  { bundlePath, output, schema },
-  ({ bundlePath, output, schema }) =>
+  { bundlePath, json, output, schema },
+  ({ bundlePath, json, output, schema }) =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
+      const terminal = yield* Terminal.Terminal;
       const evaluation = yield* EvaluationService;
       const report = yield* evaluation.evaluate(bundlePath);
 
@@ -24,7 +35,7 @@ export const evaluate = Command.make(
             schema: Schema.toJsonSchemaDocument(EvaluationReport),
           }
         : report;
-      const json = JSON.stringify(payload, null, 2);
+      const jsonOutput = JSON.stringify(payload, null, 2);
 
       yield* Option.match(output, {
         onNone: () => Effect.void,
@@ -33,11 +44,21 @@ export const evaluate = Command.make(
             yield* fs.makeDirectory(path.dirname(outputPath), {
               recursive: true,
             });
-            yield* fs.writeFileString(outputPath, json);
+            yield* fs.writeFileString(outputPath, jsonOutput);
           }),
       });
 
-      yield* Console.log(json);
+      if (json || schema) {
+        yield* Console.log(jsonOutput);
+      } else {
+        const terminalWidth = yield* terminal.columns;
+        const width = terminalWidth > 20 ? terminalWidth : 120;
+        yield* Console.log(
+          yield* Box.renderPretty(
+            EvaluationReportBox(report, bundlePath, width),
+          ),
+        );
+      }
     }).pipe(Effect.provide(EvaluationService.Live)),
 ).pipe(
   Command.withDescription("Explore an OKF bundle's structural properties"),
