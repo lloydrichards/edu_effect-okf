@@ -17,15 +17,15 @@
     "clean": "git clean -xdf .cache .turbo dist node_modules tsconfig.tsbuildinfo"
   },
   "dependencies": {
-    "@effect/ai-anthropic": "4.0.0-beta.84",
+    "@effect/ai-anthropic": "4.0.0-beta.99",
     "@chroma-core/default-embed": "^0.1.9",
     "@repo/domain": "workspace:*",
     "chromadb": "^3.4.0",
-    "effect": "4.0.0-beta.84",
+    "effect": "4.0.0-beta.99",
     "unpdf": "^1.6.2"
   },
   "devDependencies": {
-    "@effect/vitest": "4.0.0-beta.84",
+    "@effect/vitest": "4.0.0-beta.99",
     "@repo/config-typescript": "workspace:*",
     "@types/node": "^26.0.1",
     "testcontainers": "^12.0.4",

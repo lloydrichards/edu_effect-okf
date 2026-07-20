@@ -8,9 +8,9 @@
     "clean": "git clean -xdf .cache .turbo dist node_modules tsconfig.tsbuildinfo"
   },
   "dependencies": {
-    "effect": "4.0.0-beta.84",
-    "@effect/ai-anthropic": "4.0.0-beta.84",
-    "@effect/ai-openai": "4.0.0-beta.84",
+    "effect": "4.0.0-beta.99",
+    "@effect/ai-anthropic": "4.0.0-beta.99",
+    "@effect/ai-openai": "4.0.0-beta.99",
     "@repo/domain": "workspace:*",
     "@repo/rag": "workspace:*"
   },
