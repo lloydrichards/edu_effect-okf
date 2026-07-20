@@ -97,8 +97,8 @@ const rootNodes = <N, E>(
     Array.fromIterable(graph),
     Array.filter(
       ([nodeIndex]) =>
-        (graph.reverseAdjacency.get(nodeIndex) ?? []).length === 0 &&
-        (graph.adjacency.get(nodeIndex) ?? []).length > 0,
+        Graph.predecessors(graph, nodeIndex).length === 0 &&
+        Graph.successors(graph, nodeIndex).length > 0,
     ),
   );
 
@@ -205,7 +205,7 @@ const topologies = Command.make(
         roots: roots.map(([nodeIndex, node]) => ({
           nodeIndex,
           node,
-          outgoingCount: (graph.graph.adjacency.get(nodeIndex) ?? []).length,
+          outgoingCount: Graph.successors(graph.graph, nodeIndex).length,
         })),
       };
 

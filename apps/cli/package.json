@@ -32,16 +32,17 @@
     "clean": "git clean -xdf .cache .turbo dist node_modules"
   },
   "dependencies": {
-    "@effect/platform-bun": "4.0.0-beta.84",
+    "@effect/platform-bun": "4.0.0-beta.99",
     "@repo/ai": "workspace:*",
     "@repo/rag": "workspace:*",
     "@repo/okf": "workspace:*",
     "@repo/domain": "workspace:*",
-    "effect": "4.0.0-beta.84",
+    "effect": "4.0.0-beta.99",
     "effect-boxes": "^0.17.0"
   },
   "devDependencies": {
-    "@effect/vitest": "4.0.0-beta.84",
+    "@effect/platform-node": "4.0.0-beta.99",
+    "@effect/vitest": "4.0.0-beta.99",
     "@repo/config-typescript": "workspace:*",
     "@types/bun": "^1.2.17",
     "typescript": "6.0.3",

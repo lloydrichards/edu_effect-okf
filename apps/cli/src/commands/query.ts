@@ -9,7 +9,6 @@ import { Box, Flex } from "effect-boxes";
 import { bundlePath, query } from "../args";
 import { NeighborhoodGraph } from "../component/ui/NeighborhoodGraph";
 import { json } from "../flags";
-import { compose, neighborhood } from "../lib/graph-utils";
 
 const queryNeighborhoodRadius = 2;
 
@@ -48,10 +47,16 @@ export const queryCommand = Command.make(
       // Build subgraph by composing neighborhoods of each seed
       const subgraph = Array.reduce(
         Array.map(seeds, (seed) =>
-          neighborhood(graph.graph, seed, { radius: queryNeighborhoodRadius }),
+          Graph.neighborhood(graph.graph, seed, {
+            radius: queryNeighborhoodRadius,
+            direction: "undirected",
+          }),
         ),
         Graph.directed<ConceptNode, ConceptEdge>(),
-        (acc, g) => compose(acc, g, (n) => n.id),
+        (acc, neighborhood) =>
+          Graph.compose(acc, neighborhood, {
+            nodeIdentity: (node) => node.id,
+          }),
       );
 
       const mermaid = Graph.toMermaid(subgraph, {
