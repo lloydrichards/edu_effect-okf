@@ -2,7 +2,7 @@ import { EmbeddingModelLive } from "@repo/ai";
 import type { ConceptEdge, ConceptNode } from "@repo/domain/Okf";
 import { OkfService } from "@repo/okf";
 import { RagService } from "@repo/rag";
-import { Array, Console, Effect, Graph, pipe, Result } from "effect";
+import { Array, Console, Effect, Graph, Layer, pipe, Result } from "effect";
 import { EmbeddingModel } from "effect/unstable/ai";
 import { Command } from "effect/unstable/cli";
 import { Box, Flex } from "effect-boxes";
@@ -202,7 +202,9 @@ export const queryCommand = Command.make(
       );
 
       yield* Console.log(json ? JSON.stringify(payload, null, 2) : content);
-    }).pipe(Effect.provide(EmbeddingModelLive)),
+    }).pipe(
+      Effect.provide(Layer.mergeAll(EmbeddingModelLive, RagService.Default)),
+    ),
 ).pipe(
   Command.withDescription(
     "Query an OKF bundle in a vector database for semantic search and retrieval",
