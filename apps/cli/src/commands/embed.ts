@@ -1,7 +1,7 @@
 import { EmbeddingModelLive } from "@repo/ai";
 import { OkfService } from "@repo/okf";
 import { RagService } from "@repo/rag";
-import { Console, Effect } from "effect";
+import { Console, Effect, Layer } from "effect";
 import { EmbeddingModel } from "effect/unstable/ai";
 import { Command } from "effect/unstable/cli";
 import { bundlePath } from "../args";
@@ -67,7 +67,9 @@ export const embed = Command.make(
       yield* Console.log(
         `Ingested ${result.count} documents into collection "${collectionName}"${reset ? " after reset" : ""}`,
       );
-    }).pipe(Effect.provide(EmbeddingModelLive)),
+    }).pipe(
+      Effect.provide(Layer.mergeAll(EmbeddingModelLive, RagService.Default)),
+    ),
 ).pipe(
   Command.withDescription(
     "Embed an OKF bundle into a vector database for semantic search and retrieval",

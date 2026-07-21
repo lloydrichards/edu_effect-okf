@@ -1,12 +1,12 @@
 import { BunRuntime, BunServices } from "@effect/platform-bun";
 import { MarkdownService, OkfService } from "@repo/okf";
-import { RagService } from "@repo/rag";
 import { Cause, Console, Effect, Layer } from "effect";
 import { Command } from "effect/unstable/cli";
 import { Ansi, Box, Cmd } from "effect-boxes";
 import { bundle } from "./commands/bundle";
 import { concept } from "./commands/concept";
 import { embed } from "./commands/embed";
+import { evaluate } from "./commands/eval";
 import { graph } from "./commands/graph";
 import { queryCommand } from "./commands/query";
 import { validate } from "./commands/validate";
@@ -27,15 +27,14 @@ const AllCommands = Command.withSubcommands([
   bundle,
   graph,
   validate,
+  evaluate,
   embed,
   queryCommand,
 ]);
 
-const MainLayer = Layer.mergeAll(
-  OkfService.layer,
-  MarkdownService.layer,
-  RagService.Default,
-).pipe(Layer.provideMerge(BunServices.layer));
+const MainLayer = Layer.mergeAll(OkfService.layer, MarkdownService.layer).pipe(
+  Layer.provideMerge(BunServices.layer),
+);
 
 const restoreTerminal = Box.renderPretty(
   Box.combineAll([Cmd.cursorShow, Cmd.altScreenLeave]),
